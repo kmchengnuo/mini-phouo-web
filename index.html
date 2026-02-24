@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入字体图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <header>
+        <div class="logo">Lumina</div>
+        <div class="controls">
+            <button id="lang-toggle" class="btn">EN / 中文</button>
+            <div class="layout-options">
+                <button class="layout-btn active" data-layout="grid" title="Grid View"><i class="fas fa-th"></i></button>
+                <button class="layout-btn" data-layout="masonry" title="Masonry View"><i class="fas fa-stream"></i></button>
+                <button class="layout-btn" data-layout="list" title="List View"><i class="fas fa-list"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 分类导航 -->
+    <nav id="category-nav">
+        <ul>
+            <li><button class="cat-btn active" data-cat="random">推荐 (Random)</button></li>
+            <li><button class="cat-btn" data-cat="nature">自然 (Nature)</button></li>
+            <li><button class="cat-btn" data-cat="architecture">建筑 (Architecture)</button></li>
+            <li><button class="cat-btn" data-cat="technology">科技 (Tech)</button></li>
+            <li><button class="cat-btn" data-cat="people">人物 (People)</button></li>
+            <li><button class="cat-btn" data-cat="favorites">我的收藏 (Favorites)</button></li>
+        </ul>
+    </nav>
+
+    <!-- 主图库区域 -->
+    <main>
+        <div id="gallery-container" class="layout-grid">
+            <!-- 图片将通过JS动态插入这里 -->
+        </div>
+        <div id="loading" class="hidden">Loading amazing photos...</div>
+    </main>
+
+    <!-- 底部 -->
+    <footer>
+        <p>Powered by Unsplash API</p>
+    </footer>
+
+    <!-- 简单的弹窗 (Lightbox) -->
+    <div id="lightbox" class="lightbox hidden">
+        <span id="close-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="Full View">
+        <div class="lightbox-info">
+            <a id="lightbox-link" href="#" target="_blank">View on Unsplash</a>
+            <button id="like-btn"><i class="far fa-heart"></i> Save</button>
+        </div>
+    </div>
+
+    <!-- 缺少API Key的提示 -->
+    <div id="api-alert" class="api-alert hidden">
+        <p>请在代码中配置您的 Unsplash API Key 才能显示图片！</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
